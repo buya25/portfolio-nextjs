@@ -85,6 +85,7 @@ export type CaseStudy = {
   id: string;
   tag: string;
   title: string;
+  summary: string;
   intro: string;
   metrics: { value: string; label: string }[];
   problem: string;
@@ -101,6 +102,8 @@ export const caseStudies: CaseStudy[] = [
     id: "job-card-register",
     tag: "Case study 1 · Greenfield ownership · Medgulf Construction, Doha",
     title: "Job Card Register — from paper registers to a fleet system of record",
+    summary:
+      "Built a near-ERP fleet system of record at Medgulf — from paper registers to one trusted system the workshop runs on daily.",
     intro:
       "I started in document control and saw workshop truth living in manual registers and scattered files. I designed, built and deployed one system for the Plant Facilities operation, drove its adoption with the team that uses it daily, and still own it. That system moved me into systems administration.",
     metrics: [
@@ -134,6 +137,8 @@ export const caseStudies: CaseStudy[] = [
     id: "ison-production",
     tag: "Case study 2 · Production stewardship · Ison Experience, Nairobi · Feb 2022 – Apr 2024",
     title: "Keeping a live Java / Spring Boot system healthy while it changed",
+    summary:
+      "Two-plus years maintaining a live Java/Spring Boot production system at Ison Experience — safe, incremental change under real usage.",
     intro:
       "To be precise about my role: I did not build this system from scratch. For over two years I maintained, improved and updated a production Java/Spring Boot system people depended on daily — API enhancements, fixes and releases, without breaking the clients already integrated with it. That discipline is its own senior skill.",
     metrics: [
@@ -167,6 +172,8 @@ export const caseStudies: CaseStudy[] = [
     id: "data-automation",
     tag: "Case study 3 · Data & reporting automation · Medgulf Construction, Doha",
     title: "Cutting manual data entry by 35% — and making reports audit-ready",
+    summary:
+      "Automation that cut manual data entry by 35% at Medgulf and turned 1–2 day hand-built reports into one-click, audit-ready outputs.",
     intro:
       "Before there was a flagship system, there was a records problem: technical workshop records, asset logs and project documentation maintained by hand, with Oracle EBS records work, QC audits and Excel/Power BI reporting on top. Automation cut manual entry by 35% — and the reporting discipline behind it became the Job Card Register.",
     metrics: [
@@ -203,6 +210,8 @@ export const experience = [
     period: "Nov 2024 — Present",
     role: "Systems Administrator & Document Controller",
     org: "Medgulf Construction Company · Doha, Qatar",
+    summary:
+      "Started in document control, built the Job Card Register, and moved into systems administration on the strength of it.",
     points: [
       "Started as Document Controller for technical workshop records, asset logs and project documentation; moved into systems administration after building the Job Card Register.",
       "Designed, built and administer the Job Card Register — 22,144 job cards, 1,758 fleet numbers, 20,019 service records — saving an estimated 21 hours per week.",
@@ -214,6 +223,8 @@ export const experience = [
     period: "May — Oct 2024",
     role: "Independent Software Projects / Freelance Developer",
     org: "Remote · client and product work",
+    summary:
+      "Shipped ChamaVault, Seraphic, TaskFlow and DevMetrics — React/Next.js/TypeScript, Node.js, PostgreSQL and payments.",
     points: [
       "Built and shipped ChamaVault, Seraphic, TaskFlow and DevMetrics with React/Next.js/TypeScript, Node.js, PostgreSQL and payment integrations.",
     ],
@@ -222,6 +233,8 @@ export const experience = [
     period: "Feb 2022 — Apr 2024",
     role: "Software Developer",
     org: "Ison Experience · Nairobi, Kenya",
+    summary:
+      "Maintained, improved and updated an already-built production Java/Spring Boot system for over two years.",
     points: [
       "Maintained, improved and updated an already-built production Java/Spring Boot system — API enhancements, fixes and releases.",
       "RESTful APIs between React frontends and Node.js backends; CI/CD optimisation; Agile/Scrum and code reviews.",
@@ -231,6 +244,8 @@ export const experience = [
     period: "Apr 2021 — Jan 2022",
     role: "Software Engineer",
     org: "Fortified Ltd · Nairobi, Kenya",
+    summary:
+      "Built a full-stack e-commerce platform with payment integrations — 30% faster page loads, 20% fewer post-launch bugs.",
     points: [
       "Built a full-stack e-commerce platform with payment gateway integrations (React, Node.js, MySQL, REST APIs).",
       "Query optimisation and caching reduced page load times by 30%; unit testing and documentation cut post-launch bugs by 20%.",
@@ -348,13 +363,33 @@ export const skillGroups = [
   },
 ];
 
-export const certifications = [
+export type Certification = {
+  name: string;
+  issuer: string;
+  date: string;
+  detail: string;
+  credentialId?: string;
+  verifyUrl?: string;
+  skills?: string[];
+  courses?: string[];
+};
+
+export const certifications: Certification[] = [
   {
     name: "Google Project Management Professional Certificate",
     issuer: "Google · via Coursera",
     date: "Completed 26 December 2026",
     detail:
-      "All seven courses completed: Foundations of Project Management; Project Initiation: Starting a Successful Project; Project Planning: Putting It All Together; Project Execution: Running the Project; Agile Project Management; Capstone: Applying Project Management in the Real World; Accelerate Your Job Search with AI.",
+      "The full Google Project Management Professional Certificate — all seven courses completed, covering foundations, initiation, planning, execution, agile delivery and a real-world capstone.",
+    courses: [
+      "Foundations of Project Management",
+      "Project Initiation: Starting a Successful Project",
+      "Project Planning: Putting It All Together",
+      "Project Execution: Running the Project",
+      "Agile Project Management",
+      "Capstone: Applying Project Management in the Real World",
+      "Accelerate Your Job Search with AI",
+    ],
     credentialId: "BERUB8YEMK66",
     verifyUrl: "https://www.coursera.org/verify/professional-cert/BERUB8YEMK66",
     skills: [

@@ -16,8 +16,20 @@ import {
 } from "@/lib/data";
 import { getAllInsights } from "@/lib/insights";
 
+const sectionNav = [
+  { href: "#case-studies", label: "Case Studies" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+  { href: "#credentials", label: "Certifications" },
+  { href: "#insights", label: "Insights" },
+  { href: "#contact", label: "Contact" },
+];
+
 export default function Home() {
   const insights = getAllInsights().slice(0, 3);
+  const featuredCert = certifications.find((c) => c.credentialId);
+  const otherCerts = certifications.filter((c) => !c.credentialId);
 
   return (
     <>
@@ -53,6 +65,17 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Sticky in-page section nav */}
+      <nav className="section-nav" aria-label="Page sections">
+        <div className="container section-nav-inner">
+          {sectionNav.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
 
       {/* Flagship */}
       <section className="section" id="flagship">
@@ -98,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Case studies */}
+      {/* Case studies — collapsible cards */}
       <section className="section" id="case-studies">
         <div className="container">
           <p className="section-kicker">02 · Case studies</p>
@@ -106,56 +129,66 @@ export default function Home() {
           <p className="section-intro">
             Senior work is mostly trade-offs made under real constraints. Three production stories, told the same
             honest way: the problem, the architecture, the decisions, how the data was protected, what measurably
-            changed — and what I learned.
+            changed — and what I learned. Expand a card to read the full story.
           </p>
-          {caseStudies.map((cs) => (
-            <article className="case-study" key={cs.id}>
-              <span className="tag" style={{ color: "var(--accent)", fontWeight: 700, fontSize: "0.82rem", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-                {cs.tag}
-              </span>
-              <h3 style={{ fontSize: "1.5rem", margin: "0.4rem 0 0.6rem", letterSpacing: "-0.01em" }}>{cs.title}</h3>
-              <p>{cs.intro}</p>
-              <div className="metrics">
-                {cs.metrics.map((m) => (
-                  <div className="metric" key={m.label}>
-                    <span className="value">{m.value}</span>
-                    <span className="label">{m.label}</span>
-                  </div>
-                ))}
+          {caseStudies.map((cs, i) => (
+            <details className="acc" key={cs.id} open={i === 0}>
+              <summary>
+                <span className="acc-tag">{cs.tag}</span>
+                <span className="acc-title">{cs.title}</span>
+                <span className="acc-summary-line">{cs.summary}</span>
+                <span className="chips acc-chips">
+                  {cs.metrics.map((m) => (
+                    <span className="chip" key={m.label}>
+                      <strong>{m.value}</strong>&nbsp;{m.label}
+                    </span>
+                  ))}
+                </span>
+              </summary>
+              <div className="acc-body case-body">
+                <p>{cs.intro}</p>
+                <div className="metrics">
+                  {cs.metrics.map((m) => (
+                    <div className="metric" key={m.label}>
+                      <span className="value">{m.value}</span>
+                      <span className="label">{m.label}</span>
+                    </div>
+                  ))}
+                </div>
+                <h4>Problem</h4>
+                <p>{cs.problem}</p>
+                <h4>Architecture</h4>
+                <p>{cs.architecture}</p>
+                <h4>Key decisions</h4>
+                <ul className="checklist">
+                  {cs.decisions.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+                <h4>Security &amp; data integrity</h4>
+                <p>{cs.security}</p>
+                <h4>Results</h4>
+                <p>{cs.results}</p>
+                <h4>Lessons</h4>
+                <ul className="checklist">
+                  {cs.lessons.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+                <div className="chips">
+                  {cs.stack.map((s) => (
+                    <span className="chip" key={s}>
+                      {s}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <h4>Problem</h4>
-              <p>{cs.problem}</p>
-              <h4>Architecture</h4>
-              <p>{cs.architecture}</p>
-              <h4>Key decisions</h4>
-              <ul className="checklist">
-                {cs.decisions.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-              <h4>Security &amp; data integrity</h4>
-              <p>{cs.security}</p>
-              <h4>Results</h4>
-              <p>{cs.results}</p>
-              <h4>Lessons</h4>
-              <ul className="checklist">
-                {cs.lessons.map((l) => (
-                  <li key={l}>{l}</li>
-                ))}
-              </ul>
-              <div className="chips">
-                {cs.stack.map((s) => (
-                  <span className="chip" key={s}>
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </article>
+            </details>
           ))}
         </div>
       </section>
 
-      {/* Projects */}
+      {/* Projects — compact cards, long descriptions expandable */}
       <section className="section" id="projects">
         <div className="container">
           <p className="section-kicker">03 · Selected projects</p>
@@ -165,55 +198,71 @@ export default function Home() {
             collaboration and analytics.
           </p>
           <div className="grid grid-3">
-            {projects.map((p) => (
-              <div className="card" key={p.name}>
-                <span className="tag">{p.category}</span>
-                <h3>{p.name}</h3>
-                <p>{p.description}</p>
-                <div className="chips">
-                  {p.stack.map((s) => (
-                    <span className="chip" key={s}>
-                      {s}
-                    </span>
-                  ))}
+            {projects.map((p) => {
+              const isLong = p.description.length > 180;
+              const teaser = isLong ? `${p.description.slice(0, p.description.indexOf(". ") + 1)}` : null;
+              return (
+                <div className="card" key={p.name}>
+                  <span className="tag">{p.category}</span>
+                  <h3>{p.name}</h3>
+                  {isLong ? (
+                    <>
+                      <p>{teaser}</p>
+                      <details className="mini-details">
+                        <summary>Details</summary>
+                        <p style={{ marginTop: "0.6rem" }}>{p.description}</p>
+                      </details>
+                    </>
+                  ) : (
+                    <p>{p.description}</p>
+                  )}
+                  <div className="chips">
+                    {p.stack.map((s) => (
+                      <span className="chip" key={s}>
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                  {p.url ? (
+                    <p style={{ marginTop: "0.8rem" }}>
+                      <a href={p.url} target="_blank" rel="noreferrer">
+                        Visit ↗
+                      </a>
+                    </p>
+                  ) : null}
                 </div>
-                {p.url ? (
-                  <p style={{ marginTop: "0.8rem" }}>
-                    <a href={p.url} target="_blank" rel="noreferrer">
-                      Visit ↗
-                    </a>
-                  </p>
-                ) : null}
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Experience */}
+      {/* Experience — collapsible timeline */}
       <section className="section" id="experience">
         <div className="container">
           <p className="section-kicker">04 · Experience</p>
           <h2>Experience</h2>
           <p className="section-intro">
             Five years, three employers and an independent stretch — each step closer to owning systems end to end.
+            Expand a role for the detail.
           </p>
-          <div className="timeline">
-            {experience.map((e) => (
-              <div className="timeline-item" key={`${e.org}-${e.period}`}>
-                <span className="period">{e.period}</span>
-                <div>
-                  <h3>{e.role}</h3>
-                  <p className="org">{e.org}</p>
-                  <ul>
-                    {e.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                </div>
+          {experience.map((e, i) => (
+            <details className="acc" key={`${e.org}-${e.period}`} open={i === 0}>
+              <summary>
+                <span className="acc-period">{e.period}</span>
+                <span className="acc-title">{e.role}</span>
+                <span className="acc-org">{e.org}</span>
+                <span className="acc-summary-line">{e.summary}</span>
+              </summary>
+              <div className="acc-body">
+                <ul className="points">
+                  {e.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
               </div>
-            ))}
-          </div>
+            </details>
+          ))}
 
           <h3 style={{ marginTop: "3rem", marginBottom: "1rem", fontSize: "1.35rem" }}>Leadership in practice</h3>
           <p className="section-intro">
@@ -263,37 +312,61 @@ export default function Home() {
         <div className="container">
           <p className="section-kicker">06 · Education &amp; credentials</p>
           <h2>Certifications</h2>
-          <div className="grid grid-2" style={{ marginBottom: "3rem" }}>
-            {certifications.map((c) => (
-              <div className="card credential" key={c.name}>
-                <h3>{c.name}</h3>
-                <p className="meta">
-                  {c.issuer} · {c.date}
-                </p>
-                <p>{c.detail}</p>
-                {c.credentialId ? (
-                  <p className="verify">
-                    Credential ID: <strong>{c.credentialId}</strong>
-                    {c.verifyUrl ? (
-                      <>
-                        {" · "}
-                        <a href={c.verifyUrl} target="_blank" rel="noreferrer">
-                          Verify on Coursera ↗
-                        </a>
-                      </>
-                    ) : null}
-                  </p>
+
+          {featuredCert ? (
+            <div className="card credential featured" style={{ marginBottom: "1.2rem" }}>
+              <span className="tag">Latest credential</span>
+              <h3>{featuredCert.name}</h3>
+              <p className="meta">
+                {featuredCert.issuer} · {featuredCert.date}
+              </p>
+              <p>{featuredCert.detail}</p>
+              <p className="verify">
+                Credential ID: <strong>{featuredCert.credentialId}</strong>
+                {featuredCert.verifyUrl ? (
+                  <>
+                    {" · "}
+                    <a href={featuredCert.verifyUrl} target="_blank" rel="noreferrer">
+                      Verify on Coursera ↗
+                    </a>
+                  </>
                 ) : null}
-                {c.skills ? (
-                  <div className="chips">
-                    {c.skills.map((s) => (
-                      <span className="chip" key={s}>
-                        {s}
-                      </span>
+              </p>
+              {featuredCert.skills ? (
+                <div className="chips">
+                  {featuredCert.skills.map((s) => (
+                    <span className="chip" key={s}>
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+              {featuredCert.courses ? (
+                <details className="mini-details">
+                  <summary>View all 7 courses</summary>
+                  <ul>
+                    {featuredCert.courses.map((course) => (
+                      <li key={course}>{course}</li>
                     ))}
-                  </div>
-                ) : null}
-              </div>
+                  </ul>
+                </details>
+              ) : null}
+            </div>
+          ) : null}
+
+          <div style={{ marginBottom: "3rem" }}>
+            {otherCerts.map((c) => (
+              <details className="acc acc-compact" key={c.name}>
+                <summary>
+                  <span className="acc-title-sm">{c.name}</span>
+                  <span className="acc-org">
+                    {c.issuer} · {c.date}
+                  </span>
+                </summary>
+                <div className="acc-body">
+                  <p>{c.detail}</p>
+                </div>
+              </details>
             ))}
           </div>
 
