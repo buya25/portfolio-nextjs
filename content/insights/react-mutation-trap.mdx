@@ -1,0 +1,26 @@
+---
+title: "The Mutation Trap: mutate user.roles, then setUser(user)"
+series: "#147"
+topic: "React"
+date: "2026-12-24"
+excerpt: "You push \"owner\" into user.roles, call setUser(user), and a memoised Profile component still doesn't show it. Why?"
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7541714637961134080/"
+---
+
+*From the CipherCompile daily series — question #147, first posted on LinkedIn on 24 Dec 2026, with the worked answer posted two days later.*
+
+## The setup
+
+You push `"owner"` into `user.roles`, call `setUser(user)`, and a memoised `Profile` component still doesn't show it. Why?
+
+## The senior pointers
+
+- **React compares references:** the object identity never changed, so the state update and `React.memo` both see "nothing new" and bail out.
+- **Mutating state corrupts change detection** everywhere downstream — and makes memoisation and debugging lie to you.
+- **The fix:** create a new reference — `setUser({ ...user, roles: [...user.roles, "owner"] })`.
+
+## Why it matters in production
+
+React's rendering model is built on reference equality. Mutating an object in place and handing the same reference back is indistinguishable from "nothing changed", so React skips the re-render — and any memoised child skips too. The state *did* change; the UI just never finds out.
+
+The deeper problem is that mutation poisons everything that relies on change detection: memoised selectors, effect dependencies, and any before/after comparison. The rule that prevents the whole class of bugs is simple — treat state as immutable and always produce a new reference for a new value. It's a one-line fix here, and a design principle everywhere else.

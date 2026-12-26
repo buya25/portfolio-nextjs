@@ -1,0 +1,26 @@
+---
+title: "The Transaction Trap: database saved, Kafka sent, then it threw"
+series: "#145"
+topic: "Kotlin"
+date: "2026-12-22"
+excerpt: "A service writes to the DB, publishes a Kafka event, then an exception rolls everything back — except the event already escaped. Which side is lying?"
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7541030510983180288/"
+---
+
+*From the CipherCompile daily series — question #145, first posted on LinkedIn on 22 Dec 2026, with the worked answer posted two days later.*
+
+## The setup
+
+A service writes to the database, publishes a Kafka event, then an exception rolls everything back — except the event already escaped. Which side is lying?
+
+## The senior pointers
+
+- **This is the dual-write problem:** two systems, no shared transaction — one will eventually disagree with the other.
+- **Use a transactional outbox:** write the event into an outbox table in the same DB transaction, then relay it to Kafka separately.
+- **Make consumers idempotent:** delivery becomes at-least-once, so handling the same event twice must be harmless.
+
+## Why it matters in production
+
+The database transaction and the Kafka publish are two separate commits. If the code throws after publishing, the database rolls back but the event is already downstream — consumers act on something that, according to your system of record, never happened. The outbox pattern removes the gap: the event becomes a row in the same transaction as the business data, so it either exists with the data or not at all. A relay then publishes it, and idempotent consumers make the at-least-once delivery safe.
+
+This is exactly the class of problem that shows up in real systems — including fleet and workshop software, where a "job completed" event that fires for a rolled-back job card would corrupt spend reporting downstream.
