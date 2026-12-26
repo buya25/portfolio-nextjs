@@ -471,9 +471,9 @@ export const refereesNote =
   "No invented testimonials. Recommendations are only published when attributable to a named person who agreed to it. Named referees — my supervisors at Medgulf Construction and Ison Experience, and a senior ERP support contact at Fortified Ltd — are available on request for a serious role; I don't publish other people's contact details without their say-so.";
 
 export const cvDownloads = [
-  { label: "Master CV", file: "/cv/Yabs-Mullo-Ouma-CV-Master.md", note: "Everything — full experience, credentials and referees." },
-  { label: "Software CV", file: "/cv/Yabs-Mullo-Ouma-CV-Software.md", note: "For software engineering roles." },
-  { label: "Document Control CV", file: "/cv/Yabs-Mullo-Ouma-CV-Document-Control.md", note: "For document control / QatarEnergy-style roles." },
-  { label: "Data & Systems CV", file: "/cv/Yabs-Mullo-Ouma-CV-Data-Systems.md", note: "For data and systems roles." },
-  { label: "NGO CV", file: "/cv/Yabs-Mullo-Ouma-CV-NGO.md", note: "For NGO / UN roles." },
+  { label: "Master CV", file: "/cv/Yabs-Mullo-Ouma-CV-Master.pdf", note: "Everything — full experience, credentials and referees." },
+  { label: "Software CV", file: "/cv/Yabs-Mullo-Ouma-CV-Software.pdf", note: "For software engineering roles." },
+  { label: "Document Control CV", file: "/cv/Yabs-Mullo-Ouma-CV-Document-Control.pdf", note: "For document control / QatarEnergy-style roles." },
+  { label: "Data & Systems CV", file: "/cv/Yabs-Mullo-Ouma-CV-Data-Systems.pdf", note: "For data and systems roles." },
+  { label: "NGO CV", file: "/cv/Yabs-Mullo-Ouma-CV-NGO.pdf", note: "For NGO / UN roles." },
 ];
