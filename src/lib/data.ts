@@ -374,7 +374,7 @@ export type Certification = {
   courses?: string[];
 };
 
-export const certifications: Certification[] = [ { name: "Create Serverless Applications", issuer: "Microsoft · Microsoft Learn", date: "27 December 2026", detail: "Microsoft Learn training — designing and building serverless applications on Azure.", }, { name: "Connect Your Services with Microsoft Azure Service Bus", issuer: "Microsoft · Microsoft Learn", date: "27 December 2026", detail: "Microsoft Learn training — connecting services with Azure Service Bus messaging.", },
+export const certifications: Certification[] = [   {     name: "Data Storage in Microsoft Azure for Associate Developers",     issuer: "Microsoft · via Coursera",     date: "Completed 28 December 2026",     detail:       "Microsoft Coursera course on data storage in Microsoft Azure for associate developers.",     credentialId: "XLQ4DNPS0A3R",     verifyUrl: "https://www.coursera.org/verify/XLQ4DNPS0A3R",     skills: ["Microsoft Azure", "Data Storage"],   }, { name: "Create Serverless Applications", issuer: "Microsoft · Microsoft Learn", date: "27 December 2026", detail: "Microsoft Learn training — designing and building serverless applications on Azure.", }, { name: "Connect Your Services with Microsoft Azure Service Bus", issuer: "Microsoft · Microsoft Learn", date: "27 December 2026", detail: "Microsoft Learn training — connecting services with Azure Service Bus messaging.", },
   {
     name: "Google Project Management Professional Certificate",
     issuer: "Google · via Coursera",
